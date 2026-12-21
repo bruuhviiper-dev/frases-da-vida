@@ -50,7 +50,7 @@ class MoreScreen extends StatelessWidget {
           const Divider(height: 8),
           const Padding(
             padding: EdgeInsets.fromLTRB(16, 16, 16, 6),
-            child: Text('Mais apps da Phantom 💜',
+            child: Text('Mais apps da Beggins 💜',
                 style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
           ),
           for (final app in AppInfo.otherApps)

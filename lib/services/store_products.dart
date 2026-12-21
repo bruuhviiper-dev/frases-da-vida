@@ -36,7 +36,7 @@ class StoreProducts {
     title: 'Remover anúncios',
     description: 'Use o app sem nenhum anúncio, para sempre. '
         'Pagamento único — todo o resto já é grátis!',
-    fallbackPrice: 'R\$ 8,90',
+    fallbackPrice: '',
     emoji: '🚫',
   );
 
@@ -45,7 +45,7 @@ class StoreProducts {
     kind: ProductKind.watermark,
     title: "Remover marca d'água",
     description: 'Compartilhe suas imagens sem a assinatura do app.',
-    fallbackPrice: 'R\$ 6,90',
+    fallbackPrice: '',
     emoji: '💧',
   );
 
@@ -54,7 +54,7 @@ class StoreProducts {
     kind: ProductKind.pack,
     title: 'Pacote Exclusivo',
     description: 'Sabedoria Profunda, Frases para Refletir e Superação da Vida.',
-    fallbackPrice: 'R\$ 9,90',
+    fallbackPrice: '',
     emoji: '🌟',
   );
 
@@ -63,7 +63,7 @@ class StoreProducts {
     kind: ProductKind.bundle,
     title: 'Premium (tudo)',
     description: 'Sem anúncios + todos os temas + conteúdo exclusivo.',
-    fallbackPrice: 'R\$ 24,90',
+    fallbackPrice: '',
     emoji: '👑',
   );
 
@@ -72,7 +72,7 @@ class StoreProducts {
     kind: ProductKind.subscription,
     title: 'Premium mensal',
     description: 'Tudo liberado enquanto a assinatura estiver ativa.',
-    fallbackPrice: 'R\$ 5,90/mês',
+    fallbackPrice: '',
     emoji: '👑',
   );
 
@@ -81,7 +81,7 @@ class StoreProducts {
     kind: ProductKind.subscription,
     title: 'Premium anual',
     description: 'Todos os recursos o ano inteiro, com desconto.',
-    fallbackPrice: 'R\$ 49,90/ano',
+    fallbackPrice: '',
     emoji: '👑',
   );
 
@@ -101,7 +101,7 @@ class StoreProducts {
               kind: ProductKind.theme,
               title: 'Tema ${p.name}',
               description: 'Deixe o app com a sua cara.',
-              fallbackPrice: 'R\$ 4,90',
+              fallbackPrice: '',
               emoji: '🎨',
               paletteId: p.id,
             ),
