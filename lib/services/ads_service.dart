@@ -22,9 +22,9 @@ class AdsService with WidgetsBindingObserver {
 
   // IDs reais (app24 â€” Frases da Vida)
   static const _realBanner = 'ca-app-pub-5880219350817278/4656128517';
-  static const _realInterstitial = 'ca-app-pub-5880219350817278/5857529547';
+  static const _realInterstitial = 'ca-app-pub-5880219350817278/5058977170';
   static const _realRewarded = 'ca-app-pub-5880219350817278/8728215404';
-  static const _realAppOpen = 'ca-app-pub-5880219350817278/2162807053';
+  static const _realAppOpen = 'ca-app-pub-5880219350817278/7765031569';
   static const _realNative = 'ca-app-pub-5880219350817278/2968175467';
   static bool _ph(String id) => id.contains('0000000000');
 
