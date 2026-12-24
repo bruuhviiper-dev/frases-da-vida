@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../services/ads_service.dart';
 import '../services/app_state.dart';
 import '../services/purchase_service.dart';
 import '../services/store_products.dart';
@@ -87,6 +88,31 @@ class StoreScreen extends StatelessWidget {
             style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 15),
           ),
           const SizedBox(height: 22),
+          if (!removed) ...[
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                ),
+                onPressed: () async {
+                  final ctx = context;
+                  final shown = await AdsService.instance.showRewarded(
+                      () => ctx.read<AppState>()
+                          .grantTemporaryPro(const Duration(hours: 24)));
+                  if (!ctx.mounted) return;
+                  ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(
+                      content: Text(shown
+                          ? '24h sem anúncios desbloqueadas! 🎉'
+                          : 'Vídeo ainda carregando…')));
+                  if (shown && ctx.mounted) Navigator.of(ctx).pop();
+                },
+                icon: const Icon(Icons.play_circle_outline_rounded),
+                label: const Text('Ver vídeo — 24h sem anúncios'),
+              ),
+            ),
+            const SizedBox(height: 10),
+          ],
           if (!removed)
             SizedBox(
               width: double.infinity,

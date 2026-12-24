@@ -1,4 +1,4 @@
-import 'dart:io';
+﻿import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -17,6 +17,7 @@ import '../data/image_backgrounds.dart';
 import '../data/photo_backgrounds.dart';
 import '../data/story_backgrounds.dart';
 import '../data/textures.dart';
+import '../services/ads_service.dart';
 import '../services/app_state.dart';
 
 /// Editor PRO: cria uma frase como imagem (formatos, fontes, cores, fundos,
@@ -622,6 +623,32 @@ class _CreateScreenState extends State<CreateScreen> {
               ),
             ],
           ),
+          if (!state.adsRemoved && !state.canRemoveWatermark) ...[
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: _busy
+                    ? null
+                    : () async {
+                        setState(() => _busy = true);
+                        await AdsService.instance.showRewarded(() {
+                          state.grantTemporaryPro(const Duration(hours: 24));
+                        });
+                        if (mounted) {
+                          setState(() => _busy = false);
+                          if (state.canRemoveWatermark) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                    content: Text('24h sem marca d\'água desbloqueadas! 🎉')));
+                          }
+                        }
+                      },
+                icon: const Icon(Icons.play_circle_outline_rounded, size: 18),
+                label: const Text('Ver vídeo — 24h sem marca'),
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
           const SizedBox(height: 12),
           FilledButton.icon(
             onPressed: _busy ? null : () => _shareImage(state.canRemoveWatermark),
