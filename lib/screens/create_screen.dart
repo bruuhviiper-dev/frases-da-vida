@@ -127,8 +127,11 @@ class _CreateScreenState extends State<CreateScreen> {
         await WidgetsBinding.instance.endOfFrame;
       } catch (_) {}
     }
-    final boundary =
-        _cardKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
+    final ctx = _cardKey.currentContext;
+    if (ctx == null) return null;
+    final boundary = ctx.findRenderObject() as RenderRepaintBoundary?;
+    if (boundary == null) return null;
+    await Future.delayed(const Duration(milliseconds: 50));
     final img = await boundary.toImage(pixelRatio: 3.5);
     final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
     return bytes?.buffer.asUint8List();
@@ -139,7 +142,13 @@ class _CreateScreenState extends State<CreateScreen> {
     setState(() => _busy = true);
     try {
       final bytes = await _capture();
-      if (bytes == null) return;
+      if (bytes == null) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Não foi possível gerar a imagem. Tente novamente.')));
+        }
+        return;
+      }
       final dir = await getTemporaryDirectory();
       final file =
           File('${dir.path}/frase_${DateTime.now().millisecondsSinceEpoch}.png');
@@ -156,7 +165,13 @@ class _CreateScreenState extends State<CreateScreen> {
     setState(() => _busy = true);
     try {
       final bytes = await _capture();
-      if (bytes == null) return;
+      if (bytes == null) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Não foi possível gerar a imagem. Tente novamente.')));
+        }
+        return;
+      }
       await Gal.putImageBytes(bytes, album: 'Frases da Vida');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
