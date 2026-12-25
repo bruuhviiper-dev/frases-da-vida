@@ -1,4 +1,4 @@
-﻿import 'dart:io';
+import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -156,6 +156,11 @@ class _CreateScreenState extends State<CreateScreen> {
       await file.writeAsBytes(bytes);
       await Share.shareXFiles([XFile(file.path)],
           text: noWatermark ? '' : 'Feito no app Frases da Vida 🌅');
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Não foi possível compartilhar. Tente novamente.')));
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
